@@ -14,7 +14,33 @@ proxies:
         Host: shouxia.alwaysdata.net
   - name: CF-前置-电信
     type: vless
-    server: 104.18.35.149
+    server: 104.18.37.0
+    port: 443
+    uuid: 9dbccfbb-da30-4b41-b869-623922518b24
+    tls: true
+    servername: v.shouxia.de5.net
+    client-fingerprint: chrome
+    network: ws
+    ws-opts:
+      path: /a7d96958f81e1c4d1d69
+      headers:
+        Host: v.shouxia.de5.net
+  - name: CF-前置-电信-B1
+    type: vless
+    server: 104.18.47.33
+    port: 443
+    uuid: 9dbccfbb-da30-4b41-b869-623922518b24
+    tls: true
+    servername: v.shouxia.de5.net
+    client-fingerprint: chrome
+    network: ws
+    ws-opts:
+      path: /a7d96958f81e1c4d1d69
+      headers:
+        Host: v.shouxia.de5.net
+  - name: CF-前置-电信-B2
+    type: vless
+    server: 104.18.40.7
     port: 443
     uuid: 9dbccfbb-da30-4b41-b869-623922518b24
     tls: true
@@ -45,12 +71,16 @@ proxy-groups:
     proxies:
       - Alwaysdata-巴黎
       - CF-前置-电信
+      - CF-前置-电信-B1
+      - CF-前置-电信-B2
       - CF-前置-移动
   - name: 自动选择
     type: url-test
     proxies:
       - Alwaysdata-巴黎
       - CF-前置-电信
+      - CF-前置-电信-B1
+      - CF-前置-电信-B2
       - CF-前置-移动
     url: http://www.gstatic.com/generate_204
     interval: 300
